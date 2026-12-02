@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Local demonstration app for creating recruitment requests.">
+    <title>Recruitment Intake</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/js/validation.js"></script>
+    <script defer src="/js/storage.js"></script>
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <p class="eyebrow">Recruitment management</p>
+        <h1>New recruitment request</h1>
+        <p class="intro">Enter fictional demonstration details to create a request stored only in this browser.</p>
+      </header>
+
+      <form id="recruitment-form" data-testid="recruitment-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" data-testid="full-name" type="text" autocomplete="name" required aria-describedby="full-name-error">
+            <p class="field-error" id="full-name-error" data-testid="error-full-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" data-testid="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error" data-testid="error-email"></p>
+          </div>
+
+          <div class="field">
+            <label for="position">Position <span aria-hidden="true">*</span></label>
+            <input id="position" name="position" data-testid="position" type="text" required aria-describedby="position-error">
+            <p class="field-error" id="position-error" data-testid="error-position"></p>
+          </div>
+
+          <div class="field">
+            <label for="notice-period">Notice Period <span aria-hidden="true">*</span></label>
+            <input id="notice-period" name="noticePeriod" data-testid="notice-period" type="text" placeholder="For example, 2 weeks" required aria-describedby="notice-period-error">
+            <p class="field-error" id="notice-period-error" data-testid="error-notice-period"></p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="job-description">Job Description <span aria-hidden="true">*</span></label>
+            <textarea id="job-description" name="jobDescription" data-testid="job-description" rows="4" required aria-describedby="job-description-error"></textarea>
+            <p class="field-error" id="job-description-error" data-testid="error-job-description"></p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="required-skills">Required Skills <span aria-hidden="true">*</span></label>
+            <textarea id="required-skills" name="requiredSkills" data-testid="required-skills" rows="3" placeholder="Separate skills with commas" required aria-describedby="required-skills-error"></textarea>
+            <p class="field-error" id="required-skills-error" data-testid="error-required-skills"></p>
+          </div>
+
+          <div class="field">
+            <label for="minimum-salary">Minimum Salary <span aria-hidden="true">*</span></label>
+            <input id="minimum-salary" name="minimumSalary" data-testid="minimum-salary" type="number" min="0" step="1" required aria-describedby="minimum-salary-error">
+            <p class="field-error" id="minimum-salary-error" data-testid="error-minimum-salary"></p>
+          </div>
+
+          <div class="field">
+            <label for="maximum-salary">Maximum Salary <span aria-hidden="true">*</span></label>
+            <input id="maximum-salary" name="maximumSalary" data-testid="maximum-salary" type="number" min="0" step="1" required aria-describedby="maximum-salary-error">
+            <p class="field-error" id="maximum-salary-error" data-testid="error-maximum-salary"></p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" data-testid="submit-request">Create request</button>
+          <p id="form-status" class="form-status" data-testid="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <section class="saved-section" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved demonstration requests</h2>
+        <p class="saved-intro">Requests are kept in this browser's local storage.</p>
+        <ul id="saved-requests" data-testid="saved-requests" class="request-list"></ul>
+        <p id="empty-state" data-testid="empty-state" class="empty-state">No requests have been saved yet.</p>
+      </section>
+    </main>
+  </body>
+</html>
